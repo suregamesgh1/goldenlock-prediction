@@ -1,4 +1,3 @@
-<!-- update 1 -->
 <!DOCTYPE html>
 <html>
 <head>
@@ -7,10 +6,10 @@
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Arial}
 body{background:#0a1930;color:white}
-header{background:#0a3a8a;padding:15px 20px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:10}
+header{background:#0a3a8a;padding:15px 20px;display:flex;justify-content:space-between;align-items:center}
 .logo{font-weight:900;font-size:22px}.logo span{color:#f5c518}
 .wrap{max-width:900px;margin:auto;padding:20px;text-align:center}
-h1{font-size:38px;margin:20px 0 10px}.sub{color:#9fb3d1}
+h1{font-size:36px;margin:20px 0 10px}.sub{color:#9fb3d1}
 .tabs,.filters{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:20px 0}
 .tab,.filter{background:#132a4d;color:white;border:none;padding:12px 22px;border-radius:30px;font-weight:bold;cursor:pointer}
 .tab.active,.filter.active{background:#f5c518;color:#000}
@@ -19,26 +18,24 @@ h1{font-size:38px;margin:20px 0 10px}.sub{color:#9fb3d1}
 .badge{padding:4px 10px;border-radius:20px;font-size:12px;font-weight:bold}
 .free{background:#dcfce7;color:#166534}.vipb{background:#fef3c7;color:#92400e}.cs{background:#e0e7ff;color:#3730a3}
 .locked{filter:blur(6px);user-select:none}
-.btn{background:#f5c518;border:none;padding:12px 18px;border-radius:10px;font-weight:900;cursor:pointer;margin-top:10px;width:100%;display:block;text-align:center;color:black}
-.telebtn{background:#229ED9;color:white;border:none;padding:12px 18px;border-radius:10px;font-weight:900;cursor:pointer;margin-top:10px;width:100%;display:block;text-align:center}
+.btn{background:#f5c518;border:none;padding:12px 18px;border-radius:10px;font-weight:900;cursor:pointer;margin-top:10px;width:100%;color:black}
+.telebtn{background:#229ED9;color:white;border:none;padding:12px 18px;border-radius:10px;font-weight:900;cursor:pointer;margin-top:10px;width:100%}
 .note{color:#9fb3d1;font-size:13px;margin:10px}
 .sure{background:#22c55e;color:white;padding:3px 8px;border-radius:10px;font-size:11px;font-weight:bold}
-.modal{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.8);z-index:99;overflow:auto}
+.modal{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.8);z-index:99;overflow:auto}
 .modal-box{background:white;color:#111;border-radius:15px;max-width:500px;margin:30px auto;padding:20px}
 .modal-box input,.modal-box select{width:100%;padding:12px;margin:8px 0;border:1px solid #ddd;border-radius:10px}
 .paybox{background:#fff7ed;border:2px dashed #f59e0b;padding:15px;border-radius:12px;text-align:center;margin:10px 0}
 .pending{background:#fef3c7;color:#92400e;padding:10px;border-radius:10px;font-weight:bold;text-align:center}
 .approved{background:#dcfce7;color:#166534;padding:10px;border-radius:10px;font-weight:bold;text-align:center}
 .small{font-size:12px;color:#666}
-.editrow{border:1px solid #ddd;padding:10px;border-radius:10px;margin:8px 0;text-align:left}
 </style>
 </head>
 <body>
 <header><div class="logo">🎟️ Goldenlock<span>Prediction</span></div><div><button onclick="openAdmin()" style="background:#f5c518;border:none;padding:8px 12px;border-radius:8px;font-weight:bold;cursor:pointer">📊 My Dashboard</button></div></header>
 <div class="wrap">
-<h1>Predictions</h1><p class="sub">Auto-updates daily from real fixtures. Free is open. Buy ONE game, unlock ONLY that game.</p>
+<h1>Predictions</h1><p class="sub">Manual Tips - You control everything. Free is open. Buy ONE game, unlock ONLY that game.</p>
 <p id="myAccess" style="margin:10px 0;font-weight:bold;color:#f5c518"></p>
-<p id="autoStatus" style="color:#9fb3d1;font-size:13px">🔄 Loading today's real games...</p>
 <p>✅ Bought a game? <button onclick="openCode()" style="background:white;border:none;padding:8px 14px;border-radius:20px;font-weight:bold;cursor:pointer">Check My Game / Get My Game 🔓</button></p>
 <button class="telebtn" onclick="askTelegram()">📲 Join Our Telegram Channel</button>
 <div class="tabs"><button class="tab" onclick="setDay('yesterday',this)">Yesterday</button><button class="tab active" onclick="setDay('today',this)">Today</button><button class="tab" onclick="setDay('tomorrow',this)">Tomorrow</button></div>
@@ -47,46 +44,49 @@ h1{font-size:38px;margin:20px 0 10px}.sub{color:#9fb3d1}
 <p class="note">Pay to: 0594363366 - Essah Janet • Buy one game = Get only that game</p>
 <button class="telebtn" onclick="askTelegram()">📲 Join Telegram For Daily Free Tips</button>
 </div>
+
 <div id="buyModal" class="modal"><div class="modal-box">
 <h2 id="buyTitle">Buy This Game</h2>
 <div class="paybox"><p style="font-size:13px">SEND MONEY TO:</p><h2 style="font-size:28px">0594363366</h2><p><b>Name: Essah Janet</b></p><p>MTN MoMo • Amount: <b id="buyAmount">400 Cedis</b></p><p id="buyGameName" style="font-weight:bold;margin-top:8px"></p><p class="small">Dial *170# → Send to 0594363366 → Enter YOUR MoMo PIN → Copy Tx ID</p></div>
-<input id="buyerName" placeholder="Your Full Name"><input id="buyerPhone" placeholder="Your Phone e.g 059..."><input id="buyerTx" placeholder="MoMo Transaction ID"><input id="buyerPlan" readonly>
+<input id="buyerName" placeholder="Your Full Name"><input id="buyerPhone" placeholder="Your Phone e.g 059..."><input id="buyerTx" placeholder="MoMo Transaction ID">
 <button class="btn" onclick="submitOrder()">I Have Paid - Submit For Approval →</button><button class="btn" style="background:#eee" onclick="closeModal('buyModal')">Cancel</button><p id="buyMsg"></p>
 </div></div>
+
 <div id="teleModal" class="modal"><div class="modal-box" style="text-align:center">
 <h2>📲 Join Telegram Channel?</h2><p style="margin:15px 0">Do you want to join our Telegram Channel?</p>
 <button class="telebtn" onclick="goTelegram()">✅ Yes, Join Telegram</button><button class="btn" style="background:#eee" onclick="closeModal('teleModal')">❌ No, Stay Here</button>
 </div></div>
+
 <div id="codeModal" class="modal"><div class="modal-box">
 <h2>🎟️ Get My Game</h2><p class="small">Put Phone + Tx ID you used to pay.</p>
 <input id="checkPhone" placeholder="Your Phone"><input id="checkTx" placeholder="Your Transaction ID">
 <button class="btn" onclick="findMyCode()">🔍 Check & Get My Game</button><p id="codeMsg"></p><div id="myOrdersBox"></div>
 <button class="btn" style="background:#eee" onclick="closeModal('codeModal')">Close</button>
 </div></div>
+
 <div id="adminModal" class="modal"><div class="modal-box">
 <h2>📊 My Dashboard</h2>
 <input id="adminPin" type="password" placeholder="Enter PIN - Default 1234">
 <button class="btn" onclick="checkPin()">Open Dashboard</button><div id="adminList"></div><hr>
-<h3>✏️ Add Tip / VIP Game</h3>
+<h3>✏️ Add Tip / VIP Game - MANUAL</h3>
 <label>Day</label><select id="editDay"><option value="today">Today</option><option value="tomorrow">Tomorrow</option><option value="yesterday">Yesterday</option></select>
 <label>Type</label><select id="editType"><option>Free</option><option>VIP</option><option>Correct Score</option></select>
 <input id="editMatch" placeholder="Match e.g Arsenal vs Chelsea">
 <input id="editTip" placeholder="Tip e.g Arsenal to Win">
 <input id="editOdd" placeholder="Odd e.g 12.50">
-<input id="editLeague" placeholder="League / Time">
+<input id="editLeague" placeholder="League / Time e.g Premier League • 16:00">
 <input id="editPrice" placeholder="Price e.g 400">
 <button class="btn" onclick="addGame()">➕ Add / Update Tip</button>
 <button class="btn" style="background:#fee" onclick="clearMyTips()">🗑️ Clear My Tips</button>
 <div id="editList"></div>
 <button class="btn" style="background:#eee" onclick="closeModal('adminModal')">Close</button>
 </div></div>
+
 <script>
 const TELEGRAM_LINK="https://t.me/goldenlockprediction";
 const ADMIN_PIN="1234";
 function askTelegram(){document.getElementById('teleModal').style.display='block';}
 function goTelegram(){window.open(TELEGRAM_LINK,'_blank');closeModal('teleModal');}
-function fmt(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
-function getDates(){let t=new Date();let y=new Date(t);y.setDate(t.getDate()-1);let tm=new Date(t);tm.setDate(t.getDate()+1);return{yesterday:fmt(y),today:fmt(t),tomorrow:fmt(tm)};}
 function getMyTips(){try{return JSON.parse(localStorage.getItem('gold_my_tips')||'[]')}catch(e){return []}}
 function saveMyTips(a){localStorage.setItem('gold_my_tips',JSON.stringify(a))}
 function getUnlockedGames(){try{return JSON.parse(localStorage.getItem('gold_unlocked_games')||'[]')}catch(e){return []}}
@@ -94,42 +94,27 @@ function saveUnlockedGames(a){localStorage.setItem('gold_unlocked_games',JSON.st
 function gameId(day,match,type){return day+'|'+match+'|'+type;}
 function getOrders(){try{return JSON.parse(localStorage.getItem('gold_orders')||'[]')}catch(e){return []}}
 function saveOrders(o){localStorage.setItem('gold_orders',JSON.stringify(o))}
-let PREDICTIONS={yesterday:[],today:[],tomorrow:[]};
+let PREDICTIONS={yesterday:[],today:[{match:'Arsenal vs Chelsea',league:'Premier League • 16:00',type:'Free',tip:'Over 1.5 Goals',odd:'1.35',conf:'88%',price:'0'}],tomorrow:[]};
 let curDay='today',curFilter='All',curBuyDay='',curBuyGame=null;
-async function fetchDay(dateStr){
-  try{
-    let r=await fetch('https://www.thesportsdb.com/api/v1/json/3/eventsday.php?d='+dateStr+'&s=Soccer');
-    let d=await r.json(); if(!d.events) return [];
-    let seen={}; let out=[];
-    for(let e of d.events){
-      let match=e.strHomeTeam+' vs '+e.strAwayTeam; if(seen[match]) continue; seen[match]=1;
-      let time=e.strTime?e.strTime.slice(0,5):'';
-      out.push({match:match,league:(e.strLeague||'Football')+' • '+time,type:'Free',tip:'Over 1.5 Goals',odd:'1.35',conf:'88%',result:'',price:'0',auto:true});
-      if(out.length>=25) break;
-    }
-    return out;
-  }catch(e){return [];}
-}
-async function loadAuto(){
-  let dates=getDates();
-  document.getElementById('autoStatus').innerText='🔄 Loading games for '+dates.today+'...';
-  let y=await fetchDay(dates.yesterday); let t=await fetchDay(dates.today); let tm=await fetchDay(dates.tomorrow);
-  if(t.length===0){t=[{match:'Check Dashboard - Add Today Games',league:'Auto failed',type:'Free',tip:'Add tip in Dashboard',odd:'1.50',conf:'88%',result:'',price:'0'}];document.getElementById('autoStatus').innerText='⚠️ Auto load failed - check internet, or add manually';}
-  else{document.getElementById('autoStatus').innerText='✅ Auto-updated: '+dates.today+' • '+t.length+' games today';}
-  PREDICTIONS={yesterday:y,today:t,tomorrow:tm}; applyMyTips(); render(); renderEditList();
-}
-function applyMyTips(){
-  let tips=getMyTips(); tips.forEach(tip=>{
-    let arr=PREDICTIONS[tip.day]; if(!arr) return;
-    let idx=arr.findIndex(p=>p.match.toLowerCase()===tip.match.toLowerCase());
-    if(idx>=0){arr[idx].tip=tip.tip;arr[idx].odd=tip.odd;arr[idx].league=tip.league||arr[idx].league;arr[idx].type=tip.type;arr[idx].price=tip.price;}
-    else{arr.push({match:tip.match,league:tip.league||'Premier League',type:tip.type,tip:tip.tip,odd:tip.odd,conf:'88%',result:'',price:tip.price});}
-  });
-}
+function applyMyTips(){let tips=getMyTips();tips.forEach(tip=>{let arr=PREDICTIONS[tip.day];if(!arr) return;let idx=arr.findIndex(p=>p.match.toLowerCase()===tip.match.toLowerCase());if(idx>=0){arr[idx].tip=tip.tip;arr[idx].odd=tip.odd;arr[idx].league=tip.league||arr[idx].league;arr[idx].type=tip.type;arr[idx].price=tip.price;}else{arr.push({match:tip.match,league:tip.league||'Premier League',type:tip.type,tip:tip.tip,odd:tip.odd,conf:'88%',price:tip.price});}});}
 function updateAccessLabel(){let u=getUnlockedGames();document.getElementById('myAccess').innerText=u.length===0?'🔒 Free only - Buy ONE game to get only that game':'✅ You have '+u.length+' game(s) unlocked';}
-function openBuyOne(day,idx){let p=PREDICTIONS[day][idx];curBuyDay=day;curBuyGame=p;document.getElementById('buyTitle').innerText='Buy This Game - '+p.match;document.getElementById('buyAmount').innerText=(p.price||'400')+' Cedis';document.getElementById('buyGameName').innerText='Game: '+p.match+' • '+p.type+' • Odd '+p.odd;document.getElementById('buyerPlan').value=p.type+' - '+p.match+' - '+(p.price||'400')+' Cedis';document.getElementById('buyMsg').innerHTML='';document.getElementById('buyModal').style.display='block';}
+function openBuyOne(day,idx){let p=PREDICTIONS[day][idx];curBuyDay=day;curBuyGame=p;document.getElementById('buyTitle').innerText='Buy This Game - '+p.match;document.getElementById('buyAmount').innerText=(p.price||'400')+' Cedis';document.getElementById('buyGameName').innerText='Game: '+p.match+' • '+p.type+' • Odd '+p.odd;document.getElementById('buyMsg').innerHTML='';document.getElementById('buyModal').style.display='block';}
 function openCode(){document.getElementById('codeModal').style.display='block';let orders=getOrders();let h='<h3 style="margin-top:15px">My Orders</h3>';if(orders.length===0) h+='<p class="small">No order yet.</p>';orders.forEach(o=>{h+=`<div style="border:1px solid #ddd;padding:10px;border-radius:10px;margin:8px 0;text-align:left"><b>${o.game}</b><br>Plan: ${o.plan} - ${o.amount} Cedis<br>Tx: ${o.tx}<br>Status: <b>${o.status}</b></div>`});document.getElementById('myOrdersBox').innerHTML=h;}
 function openAdmin(){document.getElementById('adminModal').style.display='block';}
 function closeModal(id){document.getElementById(id).style.display='none';}
 function submitOrder(){let name=document.getElementById('buyerName').value.trim();let phone=document.getElementById('buyerPhone').value.trim();let tx=document.getElementById('buyerTx').value.trim();if(!name||!phone||!tx){document.getElementById('buyMsg').innerHTML='<p class="pending">Fill Name, Phone & Tx ID</p>';return;}let orders=getOrders();orders.unshift({name,phone,tx,plan:curBuyGame.type,game:curBuyGame.match,gameId:gameId(curBuyDay,curBuyGame.match,curBuyGame.type),amount:curBuyGame.price||'400',status:'PENDING',date:new Date().toLocaleString()});saveOrders(orders);document.getElementById('buyMsg').innerHTML='<div class="pending">⏳ PENDING - Waiting for approval<br>Game: '+curBuyGame.match+'</div>';setTimeout(()=>{closeModal('buyModal');askTelegram();},1500);}
-function findMyCode(){let phone=document.getElementById('checkPhone').value.trim();let tx=document.getElementById('checkTx
+function findMyCode(){let phone=document.getElementById('checkPhone').value.trim();let tx=document.getElementById('checkTx').value.trim();if(!phone||!tx){document.getElementById('codeMsg').innerHTML='<p style="color:red">Put Phone + Tx ID</p>';return;}let orders=getOrders();let found=orders.find(o=>o.phone===phone && o.tx===tx);if(!found){document.getElementById('codeMsg').innerHTML='<p style="color:red">❌ No order found.</p>';return;}if(found.status==='PENDING'){document.getElementById('codeMsg').innerHTML='<div class="pending">⏳ Still PENDING<br>Game: '+found.game+'</div>';}else if(found.status==='APPROVED'){let u=getUnlockedGames();if(!u.includes(found.gameId)) u.push(found.gameId);saveUnlockedGames(u);document.getElementById('codeMsg').innerHTML='<div class="approved">✅ APPROVED! You don get your game!<br><b>'+found.game+'</b></div>';setTimeout(()=>{closeModal('codeModal');updateAccessLabel();render();},1200);}}
+function checkPin(){if(document.getElementById('adminPin').value!==ADMIN_PIN){alert('Wrong PIN');return;}let orders=getOrders();let html='<h3 style="margin-top:15px">Orders ('+orders.length+')</h3>';if(orders.length===0) html+='<p>No orders yet.</p>';orders.forEach((o,i)=>{html+=`<div style="border:1px solid #ddd;border-radius:10px;padding:12px;margin:10px 0;text-align:left"><b>${o.name}</b> - ${o.phone}<br>Game: <b>${o.game}</b><br>Plan: ${o.plan} - ${o.amount} Cedis<br>Tx: ${o.tx}<br>Status: <b>${o.status}</b><br>${o.status==='PENDING'?`<button class="btn" onclick="approveOrder(${i})">✅ Approve & Send Game</button><button class="btn" style="background:#fee" onclick="rejectOrder(${i})">❌ Reject</button>`: `<span style="color:green">✅ Approved</span>`}</div>`;});document.getElementById('adminList').innerHTML=html;renderEditList();}
+function approveOrder(i){let o=getOrders();o[i].status='APPROVED';saveOrders(o);alert('Approved! '+o[i].game);checkPin();}
+function rejectOrder(i){let o=getOrders();o[i].status='REJECTED';saveOrders(o);checkPin();}
+function addGame(){let day=document.getElementById('editDay').value;let type=document.getElementById('editType').value;let match=document.getElementById('editMatch').value.trim();let tip=document.getElementById('editTip').value.trim();let odd=document.getElementById('editOdd').value.trim();let league=document.getElementById('editLeague').value.trim()||'Premier League';let price=document.getElementById('editPrice').value.trim()|| (type==='VIP'?'400':type==='Correct Score'?'500':'0');if(!match||!tip||!odd){alert('Fill Match, Tip & Odd');return;}let tips=getMyTips();let idx=tips.findIndex(t=>t.day===day && t.match.toLowerCase()===match.toLowerCase());let obj={day,match,league,type,tip,odd,price};if(idx>=0) tips[idx]=obj; else tips.push(obj);saveMyTips(tips);applyMyTips();render();renderEditList();alert('Saved!');document.getElementById('editMatch').value='';document.getElementById('editTip').value='';document.getElementById('editOdd').value='';}
+function clearMyTips(){if(confirm('Clear your tips?')){localStorage.removeItem('gold_my_tips');PREDICTIONS={yesterday:[],today:[],tomorrow:[]};applyMyTips();render();renderEditList();}}
+function renderEditList(){let day=document.getElementById('editDay').value;let h='<h4>Games for '+day+' ('+(PREDICTIONS[day]?PREDICTIONS[day].length:0)+')</h4>';(PREDICTIONS[day]||[]).forEach((p,i)=>{h+=`<div style="border:1px solid #ddd;padding:10px;border-radius:10px;margin:8px 0;text-align:left"><b>${p.match}</b> [${p.type}] - ${p.price} Cedis<br>${p.tip} - Odd ${p.odd}</div>`});document.getElementById('editList').innerHTML=h;}
+document.getElementById('editDay').addEventListener('change',renderEditList);
+function setDay(d,btn){curDay=d;document.querySelectorAll('.tabs .tab').forEach(b=>b.classList.remove('active'));btn.classList.add('active');render();}
+function setFilter(f,btn){curFilter=f;document.querySelectorAll('.filters .filter').forEach(b=>b.classList.remove('active'));btn.classList.add('active');render();}
+function render(){let list=(PREDICTIONS[curDay]||[]).map((p,idx)=>({...p,_idx:idx})).filter(p=>curFilter==='All'||p.type===curFilter);let html='';if(list.length===0) html='<p style="color:#9fb3d1">No games yet - Go Dashboard and Add Tip</p>';list.forEach(p=>{let cls=p.type==='Free'?'free':p.type==='VIP'?'vipb':'cs';let gid=gameId(curDay,p.match,p.type);let isLocked=(p.type!=='Free' && !getUnlockedGames().includes(gid));let tipShow=isLocked?'<span class="locked">'+p.tip+' - Odd '+p.odd+'</span>':'<b>'+p.tip+'</b> - Odd '+p.odd+' <span class="sure">SURE</span>';let statusTxt='';if(isLocked){statusTxt='<p style="font-size:13px">🔒 Buy THIS game ONLY - '+(p.price||'400')+' Cedis</p><button class="btn" onclick="openBuyOne(\''+curDay+'\','+p._idx+')">👉 Buy THIS Game - '+(p.price||'400')+' Cedis</button>';}else if(p.type!=='Free') statusTxt='<p style="color:green;font-weight:bold">✅ Unlocked</p>';html+=`<div class="card"><div class="top"><b>${p.match}</b><span class="badge ${cls}">${p.type}</span></div><p style="color:#666;font-size:13px">${p.league} • Confidence ${p.conf||'88%'}</p><p style="margin:10px 0">${tipShow}</p>${statusTxt}</div>`;});document.getElementById('list').innerHTML=html;}
+applyMyTips();updateAccessLabel();render();
+</script>
+</body>
+</html>
