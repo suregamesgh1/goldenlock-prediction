@@ -6,180 +6,102 @@
 <title>GOLDEN LOCK PREDICTION</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
-body{background:#0a0a0a;color:#fff;padding:15px}
-.header{text-align:center;padding:20px;background:linear-gradient(135deg,#FFD700,#FF6B00);color:#000;border-radius:15px}
-.header h1{font-size:28px}
-.sub{color:#ccc;text-align:center;margin:18px 0 12px;font-size:16px;line-height:1.4}
-.day-tabs{display:flex;justify-content:center;gap:10px;margin:12px 0}
-.day-tabs button{padding:13px 22px;border:none;border-radius:30px;font-weight:bold;font-size:16px;cursor:pointer;background:#222;color:#999}
+body{background:#0A2A4A;color:#fff;padding:0 15px 30px}
+.top{display:flex;justify-content:space-between;align-items:center;padding:18px 0}
+.top b{font-size:22px}.top b span{color:#FFD700}.top button{background:none;border:none;color:#fff;font-size:26px}
+h1{text-align:center;font-size:30px;margin:10px 0}
+.sub{color:#A9C6E0;text-align:center;font-size:17px;line-height:1.5}
+.day-tabs{display:flex;justify-content:center;gap:10px;margin:20px 0 10px}
+.day-tabs button{padding:13px 24px;border:none;border-radius:30px;font-weight:bold;font-size:17px;cursor:pointer;background:#122F4A;color:#8AA8C2}
 .day-tabs button.active{background:#FFD700;color:#000}
-.center-tab{display:flex;justify-content:center;margin:8px 0}
-.center-tab button{padding:13px 26px;border:none;border-radius:30px;font-weight:bold;font-size:17px;cursor:pointer;background:#222;color:#fff}
-.filter-tabs{display:flex;justify-content:center;gap:8px;margin:15px 0;flex-wrap:wrap}
-.filter-tabs button{padding:12px 16px;border:none;border-radius:30px;font-weight:bold;font-size:15px;cursor:pointer;background:#222;color:#999}
-.filter-tabs button.active{background:#FFD700;color:#000}
-.golden{margin-top:10px;background:linear-gradient(135deg,#FFD700,#FFF176);color:#000;border-radius:15px;padding:18px;text-align:center;border:4px solid #FF6B00}
-.golden h2{font-size:24px}.golden .lock{font-size:50px}
-.golden .match{background:#000;color:#FFD700;padding:15px;border-radius:12px;margin:12px 0;font-size:18px;font-weight:bold}
-.section{margin-top:12px;background:#1a1a1a;border-radius:15px;padding:15px;border:1px solid #333}
-.match{background:#222;padding:13px;border-radius:12px;margin:8px 0}
-.match b{color:#FFD700}.tip{color:#00ff00;font-weight:bold}.tip-cs{color:#ff00ff;font-weight:bold}
-.won{background:#003300;border:1px solid #00ff00}.lost{background:#330000;border:1px solid #ff0000}
-.badge{display:inline-block;padding:4px 10px;border-radius:20px;font-size:12px;font-weight:bold;margin-bottom:5px}
-.b-free{background:#00ff00;color:#000}.b-vip{background:#FFD700;color:#000}.b-cs{background:#ff00ff;color:#fff}.b-jack{background:#ff00ff;color:#fff}.b-bask{background:#00ccff;color:#000}
-button.pay{width:100%;padding:14px;border:none;border-radius:10px;font-weight:bold;font-size:16px;cursor:pointer;margin-top:8px}
-.btn-gold{background:#FFD700;color:#000}.btn-pink{background:#ff00ff;color:#fff}.btn-blue{background:#00ccff;color:#000}
+.center{display:flex;justify-content:center;margin:8px 0}
+.center button{padding:13px 26px;border:none;border-radius:30px;font-weight:bold;font-size:17px;cursor:pointer;background:#122F4A;color:#fff}
+.filter{display:flex;justify-content:center;gap:8px;margin:15px 0;flex-wrap:wrap}
+.filter button{padding:13px 18px;border:none;border-radius:30px;font-weight:bold;font-size:16px;cursor:pointer;background:#122F4A;color:#8AA8C2}
+.filter button.active{background:#FFD700;color:#000}
+.card{background:#122F4A;border-radius:15px;padding:16px;margin:12px 0}
+.card b{font-size:18px}.tip{color:#00ff00;font-weight:bold;margin-top:6px}.tip-cs{color:#FF6BFF;font-weight:bold;margin-top:4px}
+.badge{display:inline-block;padding:4px 10px;border-radius:20px;font-size:12px;font-weight:bold;margin-bottom:8px}
+.b-free{background:#00ff00;color:#000}.b-vip{background:#FFD700;color:#000}.b-cs{background:#ff00ff;color:#fff}
+.locked{filter:blur(5px)}
+.paybtn{width:100%;padding:13px;border:none;border-radius:10px;font-weight:bold;font-size:16px;cursor:pointer;margin-top:10px;background:#FFD700;color:#000}
 .paybox{display:none;background:#fff;color:#000;padding:15px;border-radius:12px;margin-top:10px;text-align:center}
 .paybox input{width:100%;padding:12px;margin:8px 0;border:1px solid #ccc;border-radius:8px}
 .paybox label{display:block;text-align:left;font-weight:bold;margin-top:10px;font-size:14px}
-.hidden{display:none}.locked{filter:blur(6px);user-select:none}
-.price{background:#FFD700;color:#000;padding:8px;border-radius:10px;text-align:center;font-weight:bold;margin:10px 0}
-.slip{background:#003300;border:2px solid #00ff00;border-radius:12px;padding:15px;margin:10px 0}
-.slip h3{color:#00ff00}.slip .amt{font-size:20px;font-weight:bold;color:#FFD700}
+.hidden{display:none}
+.empty{text-align:center;color:#8AA8C2;margin:50px 0;font-size:18px}
+.slip{background:#0A3A2A;border:1px solid #00ff00;border-radius:12px;padding:14px;margin:10px 0}
+.footer{margin-top:40px;border-top:1px solid #122F4A;padding-top:20px}
+.footer b{font-size:22px}.footer b span{color:#FFD700}
 </style>
 </head>
 <body>
-<div class="header"><h1>🔒 GOLDEN LOCK PREDICTION</h1><p>SEE YESTERDAY WON SLIPS • THEN PLAY TODAY</p></div>
-<p class="sub">Free open. VIP / Jackpot / Basketball / Correct Score pay to unlock. Each one get OVER / WIN / DRAW + CORRECT SCORE inside.</p>
+<div class="top"><b>🔒 Golden Lock<span>Prediction</span></b><button>☰</button></div>
+<h1>Predictions</h1>
+<p class="sub">Free tips are open to everyone. VIP and Correct Score unlock after payment.</p>
 
 <div class="day-tabs">
 <button id="btn-yest" onclick="showDay('yest')">Yesterday</button>
 <button id="btn-today" class="active" onclick="showDay('today')">Today</button>
 <button id="btn-tom" onclick="showDay('tom')">Tomorrow</button>
 </div>
-<div class="center-tab"><button onclick="showDay('today')">All</button></div>
+<div class="center"><button>All</button></div>
 
-<div class="filter-tabs">
+<div class="filter">
 <button id="f-all" class="active" onclick="filterCat('all')">All</button>
 <button id="f-free" onclick="filterCat('free')">Free</button>
 <button id="f-vip" onclick="filterCat('vip')">VIP</button>
 <button id="f-cs" onclick="filterCat('cs')">Correct Score</button>
-<button id="f-jack" onclick="filterCat('jack')">Jackpot</button>
-<button id="f-bask" onclick="filterCat('bask')">Basketball</button>
 </div>
 
-<!-- TODAY 15 DEC -->
+<!-- TODAY -->
 <div id="day-today">
-<div class="golden"><div class="lock">🔒</div><h2>GOLDEN LOCK PREDICTION</h2><p><b>UPDATED TODAY • 15 DEC • 1 GAME SUPER SURE</b></p>
-<div id="goldLocked"><div class="locked"><div class="match">Man City vs Bradford<br>TIP: ?????</div></div><p style="font-weight:bold;font-size:18px">PRICE: 100 CEDIS</p><button class="pay btn-gold" style="background:#000;color:#FFD700" onclick="showPay('gold')">🔓 TAP TO UNLOCK GOLDEN LOCK - 100 CEDIS</button></div>
-<div id="goldUnlocked" class="hidden"><div class="match">Man City vs Bradford<br><span class="tip">TIP: Man City Win + Over 2.5 Goals</span><br><span class="tip-cs">+ CORRECT SCORE: 3-1</span></div></div>
-<div id="pay-gold" class="paybox"><b>PAY TO MY NUMBER</b><br><b style="font-size:26px">0594363366</b><br><b>NAME: ESSAH JANET</b><br><b>PRICE: 100 CEDIS</b><label>1. Transaction ID</label><input id="tx-gold" placeholder="Enter MoMo Transaction ID"><label>2. Screenshot of Payment</label><input type="file" accept="image/*"><button class="pay btn-gold" onclick="submitPay('gold')">I HAVE SENT MONEY + SCREENSHOT</button></div></div>
+<div class="card game free"><span class="badge b-free">FREE</span><br><b>Man City vs Bradford</b><div class="tip">TIP: Man City WIN</div></div>
+<div class="card game free"><span class="badge b-free">FREE</span><br><b>Zaragoza vs Barcelona</b><div class="tip">TIP: Barcelona WIN</div></div>
+<div class="card game free"><span class="badge b-free">FREE</span><br><b>Bologna vs Palermo</b><div class="tip">TIP: Bologna WIN or DRAW</div></div>
 
-<div class="section game free"><span class="badge b-free">FREE • TODAY</span>
-<div class="match"><b>Man City vs Bradford</b><br><span class="tip">TIP: Man City WIN</span></div>
-<div class="match"><b>Zaragoza vs Barcelona</b><br><span class="tip">TIP: Barcelona WIN</span></div>
-<div class="match"><b>Bologna vs Palermo</b><br><span class="tip">TIP: Bologna WIN or DRAW</span></div>
-<div class="match"><b>Al-Ahli vs Al-Ettifaq</b><br><span class="tip">TIP: Al-Ahli WIN or DRAW</span></div>
-<div class="match"><b>Kaizer Chiefs vs TS Galaxy</b><br><span class="tip">TIP: Chiefs WIN or DRAW</span></div></div>
+<div class="card game vip"><span class="badge b-vip">VIP</span><br><b>Man City vs Bradford</b><div class="locked"><b>Man City WIN + OVER 2.5</b><div class="tip-cs">Correct Score: 3-1</div></div><button class="paybtn" onclick="showPay('vip1')">🔒 TAP TO UNLOCK VIP</button><div id="pay-vip1" class="paybox"><b>SEND MONEY TO</b><br><b style="font-size:24px">0594363366</b><br><b>NAME: ESSAH JANET</b><label>Transaction ID</label><input id="tx-vip1" placeholder="Enter MoMo Transaction ID"><label>Screenshot of Payment</label><input type="file" accept="image/*"><button class="paybtn" onclick="submitPay('vip1')">I HAVE SENT MONEY + SCREENSHOT</button></div><div id="unlock-vip1" class="hidden"><div class="tip">TIP: Man City WIN + OVER 2.5</div><div class="tip-cs">+ CORRECT SCORE: 3-1</div></div></div>
 
-<!-- VIP = OVER / WIN / DRAW + CORRECT SCORE -->
-<div class="section game vip"><span class="badge b-vip">VIP • 150 CEDIS</span><div class="price">PRICE: 150 CEDIS</div>
-<div id="vipLocked"><div class="locked">
-<div class="match"><b>Man City vs Bradford</b><br>WIN + OVER - ?????</div>
-<div class="match"><b>Zaragoza vs Barcelona</b><br>WIN + OVER - ?????</div>
-<div class="match"><b>Bologna vs Palermo</b><br>WIN or DRAW - ?????</div>
-<div class="match"><b>Doncaster vs Oxford</b><br>DRAW / BTTS - ?????</div>
-<div class="match"><b>Al-Hazm vs Al-Qadisiyah</b><br>OVER - ?????</div>
-<div class="match"><b>Man City vs Bradford</b><br>CORRECT SCORE - ?-?</div>
-</div><button class="pay btn-gold" onclick="showPay('vip')">🔓 TAP TO UNLOCK VIP - 150 CEDIS</button></div>
-<div id="vipUnlocked" class="hidden">
-<div class="match"><b>Man City vs Bradford</b><br><span class="tip">TIP: Man City WIN + OVER 2.5</span><br><span class="tip-cs">+ CORRECT SCORE: 3-1</span></div>
-<div class="match"><b>Zaragoza vs Barcelona</b><br><span class="tip">TIP: Barcelona WIN + OVER 2.5</span><br><span class="tip-cs">+ CORRECT SCORE: 1-3</span></div>
-<div class="match"><b>Bologna vs Palermo</b><br><span class="tip">TIP: Bologna WIN or DRAW</span><br><span class="tip-cs">+ CORRECT SCORE: 2-1</span></div>
-<div class="match"><b>Doncaster vs Oxford</b><br><span class="tip">TIP: DRAW + BTTS YES</span><br><span class="tip-cs">+ CORRECT SCORE: 1-1</span></div>
-<div class="match"><b>Al-Hazm vs Al-Qadisiyah</b><br><span class="tip">TIP: OVER 1.5 Goals</span><br><span class="tip-cs">+ CORRECT SCORE: 1-2</span></div>
-</div>
-<div id="pay-vip" class="paybox"><b>PAY TO MY NUMBER</b><br><b style="font-size:26px">0594363366</b><br><b>NAME: ESSAH JANET</b><br><b>PRICE: 150 CEDIS</b><label>1. Transaction ID</label><input id="tx-vip" placeholder="Enter MoMo Transaction ID"><label>2. Screenshot of Payment</label><input type="file" accept="image/*"><button class="pay btn-gold" onclick="submitPay('vip')">I HAVE SENT MONEY + SCREENSHOT</button></div></div>
+<div class="card game vip"><span class="badge b-vip">VIP</span><br><b>Zaragoza vs Barcelona</b><div class="locked"><b>Barcelona WIN + OVER 2.5</b><div class="tip-cs">Correct Score: 1-3</div></div><button class="paybtn" onclick="showPay('vip2')">🔒 TAP TO UNLOCK VIP</button><div id="pay-vip2" class="paybox"><b>SEND MONEY TO</b><br><b style="font-size:24px">0594363366</b><br><b>NAME: ESSAH JANET</b><label>Transaction ID</label><input id="tx-vip2" placeholder="Enter MoMo Transaction ID"><label>Screenshot of Payment</label><input type="file" accept="image/*"><button class="paybtn" onclick="submitPay('vip2')">I HAVE SENT MONEY + SCREENSHOT</button></div><div id="unlock-vip2" class="hidden"><div class="tip">TIP: Barcelona WIN + OVER 2.5</div><div class="tip-cs">+ CORRECT SCORE: 1-3</div></div></div>
 
-<!-- JACKPOT = OVER / WIN / DRAW + CORRECT SCORE -->
-<div class="section game jack"><span class="badge b-jack">JACKPOT • 200 CEDIS</span><div class="price" style="background:#ff00ff;color:#fff">PRICE: 200 CEDIS</div>
-<div id="jackLocked"><div class="locked">
-<div class="match"><b>Cartagena vs Sevilla</b><br>WIN - ?????</div>
-<div class="match"><b>Antequera vs Villarreal</b><br>WIN + OVER - ?????</div>
-<div class="match"><b>Chippa vs AmaZulu</b><br>DRAW - ?????</div>
-<div class="match"><b>Durban City vs Marumo</b><br>DRAW or WIN - ?????</div>
-<div class="match"><b>Colchester vs Port Vale</b><br>OVER - ?????</div>
-<div class="match"><b>Stellenbosch vs Milford</b><br>WIN - ?????</div>
-<div class="match"><b>Cartagena vs Sevilla</b><br>CORRECT SCORE - ?-?</div>
-</div><button class="pay btn-pink" onclick="showPay('jack')">🔓 TAP TO UNLOCK JACKPOT - 200 CEDIS</button></div>
-<div id="jackUnlocked" class="hidden">
-<div class="match"><b>Cartagena vs Sevilla</b><br><span class="tip">TIP: Sevilla WIN</span><br><span class="tip-cs">+ CORRECT SCORE: 1-2</span></div>
-<div class="match"><b>Antequera vs Villarreal</b><br><span class="tip">TIP: Villarreal WIN + OVER 2.5</span><br><span class="tip-cs">+ CORRECT SCORE: 1-3</span></div>
-<div class="match"><b>Chippa vs AmaZulu</b><br><span class="tip">TIP: DRAW</span><br><span class="tip-cs">+ CORRECT SCORE: 1-1</span></div>
-<div class="match"><b>Durban City vs Marumo</b><br><span class="tip">TIP: DRAW or Marumo WIN</span><br><span class="tip-cs">+ CORRECT SCORE: 0-1</span></div>
-<div class="match"><b>Colchester vs Port Vale</b><br><span class="tip">TIP: OVER 2.5 Goals</span><br><span class="tip-cs">+ CORRECT SCORE: 2-1</span></div>
-<div class="match"><b>Stellenbosch vs Milford</b><br><span class="tip">TIP: Stellenbosch WIN</span><br><span class="tip-cs">+ CORRECT SCORE: 2-0</span></div>
-</div>
-<div id="pay-jack" class="paybox"><b>PAY TO MY NUMBER</b><br><b style="font-size:26px">0594363366</b><br><b>NAME: ESSAH JANET</b><br><b>PRICE: 200 CEDIS</b><label>1. Transaction ID</label><input id="tx-jack" placeholder="Enter MoMo Transaction ID"><label>2. Screenshot of Payment</label><input type="file" accept="image/*"><button class="pay btn-pink" onclick="submitPay('jack')">I HAVE SENT MONEY + SCREENSHOT</button></div></div>
+<div class="card game vip"><span class="badge b-vip">VIP</span><br><b>Doncaster vs Oxford</b><div class="locked"><b>DRAW + BTTS</b><div class="tip-cs">Correct Score: 1-1</div></div><button class="paybtn" onclick="showPay('vip3')">🔒 TAP TO UNLOCK VIP</button><div id="pay-vip3" class="paybox"><b>SEND MONEY TO</b><br><b style="font-size:24px">0594363366</b><br><b>NAME: ESSAH JANET</b><label>Transaction ID</label><input id="tx-vip3" placeholder="Enter MoMo Transaction ID"><label>Screenshot of Payment</label><input type="file" accept="image/*"><button class="paybtn" onclick="submitPay('vip3')">I HAVE SENT MONEY + SCREENSHOT</button></div><div id="unlock-vip3" class="hidden"><div class="tip">TIP: DRAW + BTTS YES</div><div class="tip-cs">+ CORRECT SCORE: 1-1</div></div></div>
 
-<!-- CORRECT SCORE SECTION - ALSO OVER/WIN/DRAW + CORRECT -->
-<div class="section game cs"><span class="badge b-cs">CORRECT SCORE • 200 CEDIS</span><div class="price" style="background:#ff00ff;color:#fff">PRICE: 200 CEDIS</div>
-<div id="csLocked"><div class="locked">
-<div class="match"><b>Cartagena vs Sevilla</b><br>WIN + CORRECT - ?????</div>
-<div class="match"><b>Antequera vs Villarreal</b><br>OVER + CORRECT - ?????</div>
-<div class="match"><b>Chippa vs AmaZulu</b><br>DRAW + CORRECT - ?????</div>
-<div class="match"><b>Colchester vs Port Vale</b><br>OVER + CORRECT - ?????</div>
-</div><button class="pay btn-pink" onclick="showPay('cs')">🔓 TAP TO UNLOCK CORRECT SCORE - 200 CEDIS</button></div>
-<div id="csUnlocked" class="hidden">
-<div class="match"><b>Cartagena vs Sevilla</b><br><span class="tip">TIP: Sevilla WIN</span><br><span class="tip-cs">+ CORRECT SCORE: 1-2</span></div>
-<div class="match"><b>Antequera vs Villarreal</b><br><span class="tip">TIP: OVER 2.5 + Villarreal WIN</span><br><span class="tip-cs">+ CORRECT SCORE: 1-3</span></div>
-<div class="match"><b>Chippa vs AmaZulu</b><br><span class="tip">TIP: DRAW</span><br><span class="tip-cs">+ CORRECT SCORE: 1-1</span></div>
-<div class="match"><b>Colchester vs Port Vale</b><br><span class="tip">TIP: OVER 2.5</span><br><span class="tip-cs">+ CORRECT SCORE: 2-1</span></div>
-</div>
-<div id="pay-cs" class="paybox"><b>PAY TO MY NUMBER</b><br><b style="font-size:26px">0594363366</b><br><b>NAME: ESSAH JANET</b><br><b>PRICE: 200 CEDIS</b><label>1. Transaction ID</label><input id="tx-cs" placeholder="Enter MoMo Transaction ID"><label>2. Screenshot of Payment</label><input type="file" accept="image/*"><button class="pay btn-pink" onclick="submitPay('cs')">I HAVE SENT MONEY + SCREENSHOT</button></div></div>
+<div class="card game cs"><span class="badge b-cs">CORRECT SCORE</span><br><b>Cartagena vs Sevilla</b><div class="locked"><b>Sevilla WIN</b><div class="tip-cs">Correct Score: 1-2</div></div><button class="paybtn" style="background:#ff00ff;color:#fff" onclick="showPay('cs1')">🔒 TAP TO UNLOCK CORRECT SCORE</button><div id="pay-cs1" class="paybox"><b>SEND MONEY TO</b><br><b style="font-size:24px">0594363366</b><br><b>NAME: ESSAH JANET</b><label>Transaction ID</label><input id="tx-cs1" placeholder="Enter MoMo Transaction ID"><label>Screenshot of Payment</label><input type="file" accept="image/*"><button class="paybtn" style="background:#ff00ff;color:#fff" onclick="submitPay('cs1')">I HAVE SENT MONEY + SCREENSHOT</button></div><div id="unlock-cs1" class="hidden"><div class="tip">TIP: Sevilla WIN</div><div class="tip-cs">+ CORRECT SCORE: 1-2</div></div></div>
 
-<!-- BASKETBALL = OVER / WIN / DRAW + CORRECT SCORE -->
-<div class="section game bask"><span class="badge b-bask">BASKETBALL • 50 CEDIS</span><div class="price" style="background:#00ccff">PRICE: 50 CEDIS</div>
-<div id="baskLocked"><div class="locked">
-<div class="match"><b>Raptors vs Hornets</b><br>WIN - ?????</div>
-<div class="match"><b>76ers vs Magic</b><br>OVER - ?????</div>
-<div class="match"><b>Heat vs Bulls</b><br>WIN - ?????</div>
-<div class="match"><b>Warriors vs Grizzlies</b><br>WIN + OVER - ?????</div>
-<div class="match"><b>Pelicans vs Lakers</b><br>WIN - ?????</div>
-<div class="match"><b>Raptors vs Hornets</b><br>CORRECT SCORE - ???-???</div>
-</div><button class="pay btn-blue" onclick="showPay('bask')">🔓 TAP TO UNLOCK BASKETBALL - 50 CEDIS</button></div>
-<div id="baskUnlocked" class="hidden">
-<div class="match"><b>Raptors vs Hornets</b><br><span class="tip">TIP: Raptors WIN</span><br><span class="tip-cs">+ CORRECT SCORE: 112-105</span></div>
-<div class="match"><b>76ers vs Magic</b><br><span class="tip">TIP: OVER 215.5 Points</span><br><span class="tip-cs">+ CORRECT SCORE: 118-112</span></div>
-<div class="match"><b>Heat vs Bulls</b><br><span class="tip">TIP: Heat WIN</span><br><span class="tip-cs">+ CORRECT SCORE: 108-102</span></div>
-<div class="match"><b>Warriors vs Grizzlies</b><br><span class="tip">TIP: Warriors WIN + OVER 220.5</span><br><span class="tip-cs">+ CORRECT SCORE: 122-115</span></div>
-<div class="match"><b>Pelicans vs Lakers</b><br><span class="tip">TIP: Lakers WIN</span><br><span class="tip-cs">+ CORRECT SCORE: 110-118</span></div>
-</div>
-<div id="pay-bask" class="paybox"><b>PAY TO MY NUMBER</b><br><b style="font-size:26px">0594363366</b><br><b>NAME: ESSAH JANET</b><br><b>PRICE: 50 CEDIS</b><label>1. Transaction ID</label><input id="tx-bask" placeholder="Enter MoMo Transaction ID"><label>2. Screenshot of Payment</label><input type="file" accept="image/*"><button class="pay btn-blue" onclick="submitPay('bask')">I HAVE SENT MONEY + SCREENSHOT</button></div></div>
+<div class="card game cs"><span class="badge b-cs">CORRECT SCORE</span><br><b>Chippa vs AmaZulu</b><div class="locked"><b>DRAW</b><div class="tip-cs">Correct Score: 1-1</div></div><button class="paybtn" style="background:#ff00ff;color:#fff" onclick="showPay('cs2')">🔒 TAP TO UNLOCK CORRECT SCORE</button><div id="pay-cs2" class="paybox"><b>SEND MONEY TO</b><br><b style="font-size:24px">0594363366</b><br><b>NAME: ESSAH JANET</b><label>Transaction ID</label><input id="tx-cs2" placeholder="Enter MoMo Transaction ID"><label>Screenshot of Payment</label><input type="file" accept="image/*"><button class="paybtn" style="background:#ff00ff;color:#fff" onclick="submitPay('cs2')">I HAVE SENT MONEY + SCREENSHOT</button></div><div id="unlock-cs2" class="hidden"><div class="tip">TIP: DRAW</div><div class="tip-cs">+ CORRECT SCORE: 1-1</div></div></div>
+
+<div class="card game vip"><span class="badge b-vip">VIP • BASKETBALL</span><br><b>Raptors vs Hornets</b><div class="locked"><b>Raptors WIN</b><div class="tip-cs">Correct Score: 112-105</div></div><button class="paybtn" onclick="showPay('bask1')">🔒 TAP TO UNLOCK BASKETBALL VIP</button><div id="pay-bask1" class="paybox"><b>SEND MONEY TO</b><br><b style="font-size:24px">0594363366</b><br><b>NAME: ESSAH JANET</b><label>Transaction ID</label><input id="tx-bask1" placeholder="Enter MoMo Transaction ID"><label>Screenshot of Payment</label><input type="file" accept="image/*"><button class="paybtn" onclick="submitPay('bask1')">I HAVE SENT MONEY + SCREENSHOT</button></div><div id="unlock-bask1" class="hidden"><div class="tip">TIP: Raptors WIN</div><div class="tip-cs">+ CORRECT SCORE: 112-105</div></div></div>
+
+<div class="card game vip"><span class="badge b-vip">VIP • JACKPOT</span><br><b>Colchester vs Port Vale</b><div class="locked"><b>OVER 2.5</b><div class="tip-cs">Correct Score: 2-1</div></div><button class="paybtn" onclick="showPay('jack1')">🔒 TAP TO UNLOCK JACKPOT</button><div id="pay-jack1" class="paybox"><b>SEND MONEY TO</b><br><b style="font-size:24px">0594363366</b><br><b>NAME: ESSAH JANET</b><label>Transaction ID</label><input id="tx-jack1" placeholder="Enter MoMo Transaction ID"><label>Screenshot of Payment</label><input type="file" accept="image/*"><button class="paybtn" onclick="submitPay('jack1')">I HAVE SENT MONEY + SCREENSHOT</button></div><div id="unlock-jack1" class="hidden"><div class="tip">TIP: OVER 2.5</div><div class="tip-cs">+ CORRECT SCORE: 2-1</div></div></div>
 </div>
 
-<!-- YESTERDAY - 14TH WON SLIPS -->
+<!-- YESTERDAY - WON SLIPS ONLY, SIMPLE -->
 <div id="day-yest" class="hidden">
-<div class="section"><h2>🏆 14TH WON SLIPS - PROOF</h2><p style="text-align:center;color:#00ff00;font-weight:bold">Person fit see am free - No pay to see won slips!</p>
-<div class="slip"><h3>✅ VIP SLIP - 14TH WON</h3><p>Hull City vs Tottenham - Over 2.5 ✅ + Correct 2-1 ✅<br>Juventus vs Monza - Juventus WIN ✅ + Correct 1-0 ✅<br>Espanyol vs Celta - DRAW + BTTS ✅</p><p>Odds: 4.20 • Stake: 200 Cedis</p><p class="amt">WON: 840 Cedis 💰</p></div>
-<div class="slip"><h3>✅ JACKPOT SLIP - 14TH WON</h3><p>Buffalo Bills vs Packers - OVER 45.5 ✅ + Correct 40-37 ✅<br>Ottawa vs Buffalo Sabres - Ottawa WIN ✅</p><p>Odds: 3.10 • Stake: 300 Cedis</p><p class="amt">WON: 930 Cedis 💰</p></div>
-<div class="slip"><h3>✅ BASKETBALL SLIP - 14TH WON</h3><p>Ottawa WIN + OVER ✅ + Correct Score ✅</p><p>Odds: 6.50 • Stake: 100 Cedis</p><p class="amt">WON: 650 Cedis 💰</p></div>
-<div class="match won"><b>Hull City vs Tottenham</b><br>Tip: OVER 2.5 + Correct 2-1 • Result: 2-1<br><b style="color:#00ff00">✅ WON</b></div>
-<div class="match won"><b>Juventus vs Monza</b><br>Tip: Juventus WIN + Correct 1-0 • Result: 1-0<br><b style="color:#00ff00">✅ WON</b></div>
-<div class="match won"><b>Espanyol vs Celta Vigo</b><br>Tip: DRAW + BTTS • Result: 1-1<br><b style="color:#00ff00">✅ WON</b></div>
-<div class="match won"><b>Buffalo Bills vs Packers</b><br>Tip: OVER 45.5 + Correct 40-37 • Result: 40-37<br><b style="color:#00ff00">✅ WON</b></div>
-<div class="match lost"><b>Atlanta Falcons vs Browns</b><br>Tip: Falcons WIN • Result: Lost<br><b style="color:#ff4444">❌ LOST - We Show Am!</b></div>
-<p style="text-align:center;margin-top:10px">👉 5 WON ✅, 1 LOST ❌ on 14th — See slips, then go play TODAY!</p>
-<button class="pay btn-gold" onclick="showDay('today')">👉 GO TO TODAY UPDATED GAMES</button>
-</div>
+<div class="slip"><b>✅ VIP SLIP - 14TH WON</b><p>Hull City vs Tottenham - OVER 2.5 ✅ + Correct 2-1 ✅<br>Juventus vs Monza - Juventus WIN ✅ + Correct 1-0 ✅<br>Espanyol vs Celta - DRAW + BTTS ✅</p><b style="color:#00ff00">STATUS: ✅ WON</b></div>
+<div class="slip"><b>✅ JACKPOT SLIP - 14TH WON</b><p>Buffalo Bills vs Packers - OVER 45.5 ✅ + Correct 40-37 ✅<br>Ottawa vs Buffalo - Ottawa WIN ✅</p><b style="color:#00ff00">STATUS: ✅ WON</b></div>
+<div class="slip"><b>✅ BASKETBALL SLIP - 14TH WON</b><p>Ottawa WIN + OVER ✅ + Correct Score ✅</p><b style="color:#00ff00">STATUS: ✅ WON</b></div>
+<div class="card"><b>Hull City vs Tottenham</b><div class="tip">OVER 2.5 + Correct 2-1 • Result: 2-1 • ✅ WON</div></div>
+<div class="card"><b>Juventus vs Monza</b><div class="tip">Juventus WIN + Correct 1-0 • Result: 1-0 • ✅ WON</div></div>
+<div class="card"><b>Atlanta Falcons vs Browns</b><div style="color:#ff4444;font-weight:bold">Falcons WIN • Result: Lost • ❌ LOST - We Show Am!</div></div>
+<p style="text-align:center;margin-top:15px">👉 5 WON ✅, 1 LOST ❌ — See slips, then go play TODAY!</p>
 </div>
 
-<!-- TOMORROW 16 DEC -->
+<!-- TOMORROW - INSIDE VIP, NOT SEPARATE PLACE -->
 <div id="day-tom" class="hidden">
-<div class="section game free"><span class="badge b-free">FREE - TOMORROW</span><div class="match"><b>Crystal Palace vs Sunderland</b><br><span class="tip">TIP: Palace WIN or DRAW</span></div><div class="match"><b>Liverpool vs Bournemouth</b><br><span class="tip">TIP: Liverpool WIN</span></div></div>
-<div class="section game vip"><span class="badge b-vip">VIP - TOMORROW</span><div class="match"><b>Crystal Palace vs Sunderland</b><br><span class="tip">TIP: OVER 2.5 + Correct 2-1 - TAP TO PAY</span></div></div>
-<div class="section game jack"><span class="badge b-jack">JACKPOT - TOMORROW</span><div class="match"><b>Liverpool vs Bournemouth</b><br><span class="tip">TIP: Liverpool WIN + OVER + Correct 3-1 - TAP TO PAY</span></div></div>
-<div class="section game bask"><span class="badge b-bask">BASKETBALL - TOMORROW</span><div class="match"><b>Tomorrow NBA</b><br><span class="tip">TIP: WIN + OVER + Correct Score - TAP TO PAY</span></div></div>
-<div class="section game cs"><span class="badge b-cs">CORRECT SCORE - TOMORROW</span><div class="match"><b>Liverpool vs Bournemouth</b><br><span class="tip">TIP: WIN + Correct 3-1 - TAP TO PAY</span></div></div>
+<div class="card game vip"><span class="badge b-vip">VIP • TOMORROW</span><br><b>Crystal Palace vs Sunderland</b><div class="tip">TIP: OVER 2.5</div><div class="tip-cs">+ CORRECT SCORE: 2-1</div><button class="paybtn" onclick="showPay('tom1')">🔒 TAP TO UNLOCK VIP TOMORROW</button><div id="pay-tom1" class="paybox"><b>SEND MONEY TO</b><br><b style="font-size:24px">0594363366</b><br><b>NAME: ESSAH JANET</b><label>Transaction ID</label><input id="tx-tom1" placeholder="Enter MoMo Transaction ID"><label>Screenshot of Payment</label><input type="file" accept="image/*"><button class="paybtn" onclick="submitPay('tom1')">I HAVE SENT MONEY + SCREENSHOT</button></div><div id="unlock-tom1" class="hidden"><div class="tip">TIP: OVER 2.5</div><div class="tip-cs">+ CORRECT SCORE: 2-1</div></div></div>
+<div class="card game vip"><span class="badge b-vip">VIP • TOMORROW</span><br><b>Liverpool vs Bournemouth</b><div class="tip">TIP: Liverpool WIN + OVER</div><div class="tip-cs">+ CORRECT SCORE: 3-1</div><button class="paybtn" onclick="showPay('tom2')">🔒 TAP TO UNLOCK VIP TOMORROW</button><div id="pay-tom2" class="paybox"><b>SEND MONEY TO</b><br><b style="font-size:24px">0594363366</b><br><b>NAME: ESSAH JANET</b><label>Transaction ID</label><input id="tx-tom2" placeholder="Enter MoMo Transaction ID"><label>Screenshot of Payment</label><input type="file" accept="image/*"><button class="paybtn" onclick="submitPay('tom2')">I HAVE SENT MONEY + SCREENSHOT</button></div><div id="unlock-tom2" class="hidden"><div class="tip">TIP: Liverpool WIN + OVER</div><div class="tip-cs">+ CORRECT SCORE: 3-1</div></div></div>
+<div class="card game free"><span class="badge b-free">FREE • TOMORROW</span><br><b>Real Madrid vs Real Avila</b><div class="tip">TIP: Real Madrid WIN</div></div>
 </div>
+
+<div class="footer"><b>Golden Lock<span>Prediction</span></b><p style="color:#8AA8C2;margin-top:8px">Daily football predictions and verified booking codes.</p></div>
 
 <script>
 let curDay='today',curCat='all';
-function showDay(d){curDay=d;document.getElementById('day-today').classList.add('hidden');document.getElementById('day-yest').classList.add('hidden');document.getElementById('day-tom').classList.add('hidden');document.getElementById('day-'+d).classList.remove('hidden');document.getElementById('btn-yest').classList.remove('active');document.getElementById('btn-today').classList.remove('active');document.getElementById('btn-tom').classList.remove('active');document.getElementById('btn-'+(d=='today'?'today':d=='yest'?'yest':'tom')).classList.add('active');applyFilter();}
-function filterCat(c){curCat=c;['all','free','vip','cs','jack','bask'].forEach(x=>document.getElementById('f-'+x).classList.remove('active'));document.getElementById('f-'+c).classList.add('active');applyFilter();}
-function applyFilter(){let games=document.querySelectorAll('#day-'+curDay+' .game');games.forEach(g=>{if(curCat=='all')g.classList.remove('hidden');else if(g.classList.contains(curCat))g.classList.remove('hidden');else g.classList.add('hidden');});}
+function showDay(d){curDay=d;['today','yest','tom'].forEach(x=>document.getElementById('day-'+x).classList.add('hidden'));document.getElementById('day-'+d).classList.remove('hidden');['yest','today','tom'].forEach(x=>document.getElementById('btn-'+x).classList.remove('active'));document.getElementById('btn-'+d).classList.add('active');applyFilter();}
+function filterCat(c){curCat=c;['all','free','vip','cs'].forEach(x=>document.getElementById('f-'+x).classList.remove('active'));document.getElementById('f-'+c).classList.add('active');applyFilter();}
+function applyFilter(){let games=document.querySelectorAll('#day-'+curDay+' .game');let shown=0;games.forEach(g=>{if(curCat=='all'||g.classList.contains(curCat)){g.classList.remove('hidden');shown++;}else g.classList.add('hidden');});}
 function showPay(t){document.getElementById('pay-'+t).style.display='block';}
-function submitPay(t){let tx=document.getElementById('tx-'+t).value;if(!tx){alert('Enter Transaction ID first!');return;}alert('We don receive am! We go check your ID + Screenshot for 0594363366 - Essah Janet. Tx: '+tx);let map={gold:'goldUnlocked',vip:'vipUnlocked',jack:'jackUnlocked',cs:'csUnlocked',bask:'baskUnlocked'};let lockMap={gold:'goldLocked',vip:'vipLocked',jack:'jackLocked',cs:'csLocked',bask:'baskLocked'};document.getElementById(lockMap[t]).classList.add('hidden');document.getElementById(map[t]).classList.remove('hidden');}
+function submitPay(t){let tx=document.getElementById('tx-'+t).value;if(!tx){alert('Enter Transaction ID first!');return;}alert('We don receive am! We go check your ID + Screenshot for 0594363366 - Essah Janet. Tx: '+tx);document.getElementById('unlock-'+t).classList.remove('hidden');}
 </script>
 </body>
 </html>
