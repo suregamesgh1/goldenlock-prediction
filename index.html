@@ -22,6 +22,8 @@ h1{font-size:38px;margin:20px 0 10px}.sub{color:#9fb3d1}
 .sure{background:#22c55e;color:white;padding:3px 8px;border-radius:10px;font-size:11px;font-weight:bold}
 .won{background:#dcfce7;color:#166534;padding:10px;border-radius:10px;font-weight:bold;text-align:center;margin-top:10px}
 .pending{background:#fef3c7;color:#92400e;padding:10px;border-radius:10px;font-weight:bold;text-align:center;margin-top:10px}
+.oddBadge{background:#0a2a5e;color:#f5c518;padding:6px 12px;border-radius:20px;font-weight:900;font-size:14px;display:inline-block;margin:5px 0}
+.innerGame{background:#f8fafc;border:1px solid #e2e8f0;padding:10px;border-radius:10px;margin:6px 0}
 .modal{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.8);z-index:99;overflow:auto}
 .modal-box{background:white;color:#111;border-radius:15px;max-width:500px;margin:30px auto;padding:20px}
 .modal-box input{width:100%;padding:12px;margin:8px 0;border:1px solid #ddd;border-radius:10px}
@@ -30,38 +32,35 @@ h1{font-size:38px;margin:20px 0 10px}.sub{color:#9fb3d1}
 </style></head><body>
 <header><div class="logo">🏆 GOLDEN <span>PREDICTION</span></div><div>☰</div></header>
 <div class="wrap">
-<h1>Predictions</h1><p class="sub">Free tips are open to everyone. VIP, Jackpot, Basketball and Correct Score unlock only after accurate payment verification.</p>
+<h1>Predictions</h1><p class="sub">Free tips are open to everyone. VIP, Jackpot, Basketball unlock only after accurate payment verification.</p>
 <div style="background:#00ff00;color:#000;border-radius:15px;padding:15px;margin:10px 0;text-align:left;border:3px solid #FFD700">
 <h2 style="text-align:center">🎉 YESTERDAY 15TH DEC - WON SLIP ✅✅✅</h2>
-<p><b>TUE 15 DEC - 5/5 WON! PROOF!</b></p>
 <p>✅ Man City vs Bradford - Man City Win - FT 5-0 - WON!</p>
 <p>✅ Zaragoza vs Barcelona - Barcelona Win - FT 0-3 - WON!</p>
 <p>✅ Bologna vs Palermo - Bologna Win or Draw - FT 1-1 - WON!</p>
 <p>✅ VIP: Al-Hazm 1-6 Over 1.5 - WON!</p>
-<p>✅ BASKETBALL: Heat 125-120 Bulls - Over 225.5 - WON!</p>
-<p style="text-align:center;font-weight:bold;margin-top:8px">🔥 YESTERDAY 5/5 WON! TODAY GO BE BIGGER!</p>
+<p>✅ BASKETBALL: Heat 125-120 Bulls - WON!</p>
+<p style="text-align:center;font-weight:bold;margin-top:8px">🔥 YESTERDAY 5/5 WON!</p>
 </div>
 <button class="telebtn" onclick="askTelegram()">📲 Join Our Telegram Channel</button>
 <div class="tabs"><button class="tab" onclick="setDay('yesterday',this)">Yesterday</button><button class="tab active" onclick="setDay('today',this)">Today</button><button class="tab" onclick="setDay('tomorrow',this)">Tomorrow</button></div>
-<div class="tabs"><button class="tab active" onclick="setFilter('All',this)" style="padding:8px 18px;font-size:14px">All</button></div>
 <div class="filters"><button class="filter" onclick="setFilter('All',this)">All</button><button class="filter" onclick="setFilter('Free',this)">Free</button><button class="filter active" onclick="setFilter('VIP',this)">VIP</button><button class="filter" onclick="setFilter('Jackpot',this)">Jackpot</button><button class="filter" onclick="setFilter('Basketball',this)">Basketball</button><button class="filter" onclick="setFilter('Correct Score',this)">Correct Score</button></div>
 <div id="list"></div>
-<p class="note">Pay to: 0594363366 - Essah Janet • No Admin Dashboard - Pay, Upload Accurate Receipt & Wait For Verification</p>
+<p class="note">Pay to: 0594363366 - Essah Janet • Pay, Upload Accurate Receipt & Wait For Verification</p>
 <button class="telebtn" onclick="askTelegram()">📲 Join Telegram For Daily Free Tips</button>
 <p style="font-size:12px;color:#9fb3d1;margin-top:15px">Owner: <span onclick="ownerLogin()" style="cursor:pointer;color:#0a2a5e">•</span> Verify Orders</p>
 </div>
 
 <div id="buyModal" class="modal"><div class="modal-box">
-<h2 id="buyTitle">Buy This Game</h2>
+<h2 id="buyTitle">Buy This Slip</h2>
 <div class="paybox"><p style="font-size:13px">SEND MONEY TO:</p><h2 style="font-size:28px">0594363366</h2><p><b>Name: Essah Janet</b></p><p>MTN MoMo • Amount: <b id="buyAmount">150 Cedis</b></p><p id="buyGameName" style="font-weight:bold;margin-top:8px"></p><p style="font-size:12px">Dial *170# → Send to 0594363366 → Copy Tx ID</p></div>
-<div class="checklist"><b>⚠️ YOU MUST ENTER EVERYTHING ACCURATE:</b><br>✅ 1. Accurate MTN Transaction ID (10-12 digits)<br>✅ 2. Accurate Screenshot of MoMo Receipt<br>❌ Fake ID = NO OPEN<br>❌ Fake / Downloaded Screenshot = NO OPEN<br>❌ No Tx ID + No Screenshot = VIP / JACKPOT / BASKETBALL GO NOT OPEN</div>
+<div class="checklist"><b>⚠️ MUST ENTER EVERYTHING ACCURATE:</b><br>✅ Accurate MTN Transaction ID (10-12 digits)<br>✅ Accurate Screenshot of MoMo Receipt<br>❌ Fake ID = NO OPEN ❌ Fake Screenshot = NO OPEN</div>
 <label style="font-weight:bold;text-align:left;display:block">MTN Transaction ID *</label>
 <input id="buyerTx" placeholder="Example: 1234567890 - 10 to 12 digits only" maxlength="12" inputmode="numeric">
 <label style="font-weight:bold;text-align:left;display:block">📸 Upload Screenshot of Your MoMo Receipt *</label>
 <input type="file" id="receiptFile" accept="image/jpeg,image/png,image/jpg" onchange="previewReceipt(this)" style="padding:10px;background:#f0f0f0">
 <img id="receiptPreview" style="width:100%;border-radius:10px;margin-top:10px;display:none">
 <p id="receiptStatus" style="font-size:13px;font-weight:bold"></p>
-<p id="receiptInfo" style="font-size:12px;color:#666"></p>
 <button class="btn" style="background:#25D366;color:white" onclick="sendReceiptWhatsApp()">📲 Send Receipt on WhatsApp to Essah Janet</button>
 <button class="btn" onclick="submitOrder()">Submit For Verification →</button><button class="btn" style="background:#eee" onclick="closeModal('buyModal')">Cancel</button><p id="buyMsg"></p>
 </div></div>
@@ -71,58 +70,39 @@ h1{font-size:38px;margin:20px 0 10px}.sub{color:#9fb3d1}
 <button class="telebtn" onclick="goTelegram()">✅ Yes, Join Telegram</button><button class="btn" style="background:#eee" onclick="closeModal('teleModal')">❌ No, Stay Here</button>
 </div></div>
 
-<div id="ownerModal" class="modal"><div class="modal-box"><h2>Owner Verify Orders</h2><p style="font-size:13px">Only you fit approve. Enter your secret PIN to see pending orders.</p><input id="ownerPin" type="password" placeholder="Enter Owner PIN - Change am for your code: 1234"><button class="btn" onclick="checkOwner()">Open Pending Orders</button><div id="ownerList"></div><button class="btn" style="background:#eee" onclick="closeModal('ownerModal')">Close</button></div></div>
+<div id="ownerModal" class="modal"><div class="modal-box"><h2>Owner Verify Orders</h2><input id="ownerPin" type="password" placeholder="Enter Owner PIN - 1234"><button class="btn" onclick="checkOwner()">Open Pending Orders</button><div id="ownerList"></div><button class="btn" style="background:#eee" onclick="closeModal('ownerModal')">Close</button></div></div>
 
 <script>
 const TELEGRAM_LINK="https://t.me/goldenlockprediction";
-const OWNER_PIN="1234"; // CHANGE AM TO YOUR OWN PIN - e.g. 7788
+const OWNER_PIN="1234";
 function askTelegram(){document.getElementById('teleModal').style.display='block';}
 function goTelegram(){window.open(TELEGRAM_LINK,'_blank');closeModal('teleModal');}
 function closeModal(id){document.getElementById(id).style.display='none';}
 function ownerLogin(){document.getElementById('ownerModal').style.display='block';}
 
-// ===== STRICT VALIDATION - NO FAKE ID, NO FAKE SCREENSHOT =====
-let receiptImage="",receiptValid=false,receiptSize=0,receiptWidth=0,receiptHeight=0;
+let receiptImage="",receiptValid=false,receiptSize=0;
 function isFakeTxId(tx){
-  if(!/^[0-9]{10,12}$/.test(tx)) return "MTN Tx ID must be 10-12 digits only. No letters, no space.";
+  if(!/^[0-9]{10,12}$/.test(tx)) return "MTN Tx ID must be 10-12 digits only.";
   if(/^(\d)\1+$/.test(tx)) return "Fake ID! All same number like 1111111111 no dey allowed.";
-  if(tx==="1234567890"||tx==="0123456789"||tx==="123456789012"||tx==="0987654321") return "Fake ID! Sequential number like 1234567890 no dey allowed.";
+  if(tx==="1234567890"||tx==="0123456789"||tx==="123456789012"||tx==="0987654321") return "Fake ID! Sequential number no dey allowed.";
   if(tx.startsWith("000")||tx.startsWith("999")) return "Fake ID! ID wey start with 000 or 999 no dey allowed.";
-  // Check if this Tx ID don already use before
   let used=[];try{used=JSON.parse(localStorage.getItem('golden_used_tx')||'[]')}catch(e){}
-  if(used.includes(tx)) return "This Tx ID don already use before! One Tx ID = One Game Only. Use new payment.";
+  if(used.includes(tx)) return "This Tx ID don already use before! One Tx ID = One Slip Only.";
   return null;
 }
 function previewReceipt(input){
-  let file=input.files[0];if(!file) return;
-  receiptValid=false;
-  // 1. Must be real image
+  let file=input.files[0];if(!file) return;receiptValid=false;
   if(!file.type.startsWith("image/")){document.getElementById('receiptStatus').innerHTML='<span style="color:red">❌ Fake Screenshot! Must be real photo/image.</span>';input.value="";return;}
-  // 2. Must not be too small (fake blank) or too big
-  if(file.size<20000){document.getElementById('receiptStatus').innerHTML='<span style="color:red">❌ Fake Screenshot! File too small ('+Math.round(file.size/1024)+'KB). Real MoMo screenshot dey bigger than 20KB.</span>';input.value="";return;}
+  if(file.size<20000){document.getElementById('receiptStatus').innerHTML='<span style="color:red">❌ Fake Screenshot! File too small. Real MoMo screenshot dey bigger than 20KB.</span>';input.value="";return;}
   if(file.size>5000000){document.getElementById('receiptStatus').innerHTML='<span style="color:red">❌ File too big. Max 5MB.</span>';input.value="";return;}
   receiptSize=file.size;
   let reader=new FileReader();
-  reader.onload=function(e){
-    receiptImage=e.target.result;
-    let img=new Image();
-    img.onload=function(){
-      receiptWidth=img.width;receiptHeight=img.height;
-      // 3. Must be real screenshot size - not tiny icon
-      if(img.width<200||img.height<200){document.getElementById('receiptStatus').innerHTML='<span style="color:red">❌ Fake Screenshot! Image too small. Upload full MoMo receipt screenshot.</span>';receiptValid=false;return;}
-      // 4. Check if same screenshot don use before (same size + same image data length)
-      let usedImg=[];try{usedImg=JSON.parse(localStorage.getItem('golden_used_img')||'[]')}catch(e){}
-      let imgKey=receiptImage.length+"_"+receiptSize;
-      if(usedImg.includes(imgKey)){document.getElementById('receiptStatus').innerHTML='<span style="color:red">❌ This screenshot don already use before! Use new receipt.</span>';receiptValid=false;return;}
-      receiptValid=true;
-      document.getElementById('receiptPreview').src=receiptImage;
-      document.getElementById('receiptPreview').style.display='block';
-      document.getElementById('receiptStatus').innerHTML='<span style="color:green">✅ Screenshot looks real! '+img.width+'x'+img.height+' - '+Math.round(file.size/1024)+'KB</span>';
-      document.getElementById('receiptInfo').innerText='File: '+file.name+' • Type: '+file.type;
-    };
-    img.src=receiptImage;
-  };
-  reader.readAsDataURL(file);
+  reader.onload=function(e){receiptImage=e.target.result;let img=new Image();img.onload=function(){
+    if(img.width<200||img.height<200){document.getElementById('receiptStatus').innerHTML='<span style="color:red">❌ Fake Screenshot! Image too small.</span>';receiptValid=false;return;}
+    let usedImg=[];try{usedImg=JSON.parse(localStorage.getItem('golden_used_img')||'[]')}catch(e){}
+    if(usedImg.includes(receiptImage.length+"_"+receiptSize)){document.getElementById('receiptStatus').innerHTML='<span style="color:red">❌ This screenshot don already use before!</span>';receiptValid=false;return;}
+    receiptValid=true;document.getElementById('receiptPreview').src=receiptImage;document.getElementById('receiptPreview').style.display='block';document.getElementById('receiptStatus').innerHTML='<span style="color:green">✅ Screenshot looks real! '+img.width+'x'+img.height+' - '+Math.round(file.size/1024)+'KB</span>';
+  };img.src=receiptImage;};reader.readAsDataURL(file);
 }
 function sendReceiptWhatsApp(){
   let tx=document.getElementById('buyerTx').value.trim();
@@ -130,36 +110,26 @@ function sendReceiptWhatsApp(){
   window.open('https://wa.me/233594363366?text='+encodeURIComponent('Hello Essah Janet, I have paid for '+curBuyGame.match+'. My Tx ID: '+tx+'. I dey send my receipt screenshot now.'),'_blank');
 }
 
-// ===== YOUR CODE - SAME COLOR, SAME GAMES, ONLY NAME + NEW FILTERS =====
+// ===== 5 GAMES INSIDE EVERY VIP / JACKPOT / BASKETBALL - HIGH ODDS =====
 const PREDICTIONS={
 yesterday:[
-{match:"Man City vs Bradford",league:"EFL Cup • Yesterday",type:"Free",tip:"Man City Win",odd:"1.30",conf:"92%",result:"✅ Won - FT 5-0",price:"0"},
-{match:"Zaragoza vs Barcelona",league:"Copa del Rey • Yesterday",type:"Free",tip:"Barcelona Win",odd:"1.25",conf:"93%",result:"✅ Won - FT 0-3",price:"0"},
-{match:"Bologna vs Palermo",league:"Coppa Italia • Yesterday",type:"Free",tip:"Bologna Win or Draw",odd:"1.40",conf:"90%",result:"✅ Won - FT 1-1",price:"0"},
-{match:"Al-Hazm vs Al-Qadisiyah",league:"VIP • Yesterday",type:"VIP",tip:"Over 1.5 Goals",odd:"1.35",conf:"94%",result:"✅ Won - FT 1-6",price:"150"},
+{match:"YESTERDAY FREE - 3 Games",league:"Yesterday • FREE",type:"Free",tip:"",odd:"",conf:"92%",result:"✅ Won - 3/3",price:"0",games:[{m:"Man City vs Bradford",t:"Man City Win",o:"1.30"},{m:"Zaragoza vs Barcelona",t:"Barcelona Win",o:"1.25"},{m:"Bologna vs Palermo",t:"Bologna Win or Draw",o:"1.40"}]},
 ],
 today:[
-{match:"PSG vs Mamelodi Sundowns",league:"Intercontinental Cup Final • Today 16:00",type:"Free",tip:"PSG Win + Over 1.5",odd:"1.50",conf:"92%",result:"",price:"0"},
-{match:"Liverpool vs Bournemouth",league:"EFL Cup • Today 20:00",type:"Free",tip:"Liverpool Win",odd:"1.45",conf:"88%",result:"",price:"0"},
-{match:"Al-Fayha vs Al-Nassr",league:"Saudi Pro League • Today 16:00",type:"Free",tip:"Al-Nassr Win + Over 1.5",odd:"1.55",conf:"90%",result:"",price:"0"},
-{match:"Arosa vs Atletico Madrid",league:"Copa del Rey • Today 20:00",type:"Free",tip:"Atletico Win",odd:"1.40",conf:"85%",result:"",price:"0"},
-{match:"PSV vs Vitesse",league:"KNVB Cup • Today 20:00",type:"Free",tip:"PSV Win + Over 1.5",odd:"1.50",conf:"88%",result:"",price:"0"},
-{match:"PSG vs Mamelodi Sundowns",league:"VIP • Today 16:00",type:"VIP",tip:"PSG Win",odd:"1.15",conf:"95%",result:"",price:"150"},
-{match:"Al-Fayha vs Al-Nassr",league:"VIP • Today 16:00",type:"VIP",tip:"Over 1.5 Goals",odd:"1.20",conf:"95%",result:"",price:"150"},
-{match:"Liverpool vs Bournemouth",league:"VIP • Today 20:00",type:"VIP",tip:"Over 1 Goal",odd:"1.18",conf:"90%",result:"",price:"150"},
-{match:"PSV Eindhoven vs Vitesse",league:"VIP • Today 20:00",type:"VIP",tip:"PSV Win + Over 2.5",odd:"1.45",conf:"93%",result:"",price:"150"},
-{match:"Arosa vs Atletico Madrid",league:"VIP • Today 20:00",type:"VIP",tip:"Atletico Madrid Over 1.5",odd:"1.55",conf:"75%",result:"",price:"150"},
-{match:"🔥 JACKPOT - 5 Teams Combo",league:"Jackpot • Today",type:"Jackpot",tip:"PSG Win + Al-Nassr Win + Liverpool Win + Atletico Win + PSV Win",odd:"7.08",conf:"90%",result:"",price:"200"},
-{match:"🔥 JACKPOT - Over Goals Combo",league:"Jackpot • Today",type:"Jackpot",tip:"All 5 Games Over 1.5 Goals",odd:"9.50",conf:"85%",result:"",price:"200"},
-{match:"🏀 Miami Heat vs Chicago Bulls",league:"Basketball • NBA • Today",type:"Basketball",tip:"Over 225.5 Points",odd:"1.90",conf:"88%",result:"",price:"120"},
-{match:"🏀 LA Lakers vs Boston Celtics",league:"Basketball • NBA • Today",type:"Basketball",tip:"Lakers Win",odd:"1.85",conf:"82%",result:"",price:"120"},
-{match:"⭐ CS - PSG vs Sundowns",league:"Correct Score • Today",type:"Correct Score",tip:"PSG 3-0",odd:"8.50",conf:"72%",result:"",price:"200"},
-{match:"⭐ CS - Liverpool vs Bournemouth",league:"Correct Score • Today",type:"Correct Score",tip:"Liverpool 2-1",odd:"9.00",conf:"70%",result:"",price:"200"},
-{match:"⭐ CS - PSV vs Vitesse",league:"Correct Score • Today",type:"Correct Score",tip:"PSV 3-0",odd:"7.50",conf:"74%",result:"",price:"200"},
+// FREE - 5 Games - 7.08 Odds - Show on card
+{match:"FREE - 5 Games Slip",league:"FREE • Today 16 Dec",type:"Free",tip:"",odd:"7.08",conf:"90%",result:"",price:"0",games:[{m:"PSG vs Sundowns",t:"PSG Win + Over 1.5",o:"1.50"},{m:"Liverpool vs Bournemouth",t:"Liverpool Win",o:"1.45"},{m:"Al-Fayha vs Al-Nassr",t:"Al-Nassr Win + Over 1.5",o:"1.55"},{m:"Arosa vs Atletico",t:"Atletico Win",o:"1.40"},{m:"PSV vs Vitesse",t:"PSV Win + Over 1.5",o:"1.50"}]},
+// VIP - 5 GAMES INSIDE - TOTAL 21.50 ODDS - SHOW ON VIP LOGO ONLY
+{match:"🔥 VIP - 5 Games Slip",league:"VIP • Today",type:"VIP",tip:"",odd:"21.50",conf:"95%",result:"",price:"150",games:[{m:"PSG vs Sundowns",t:"PSG Win",o:"1.90"},{m:"Al-Fayha vs Al-Nassr",t:"Over 2.5 Goals",o:"1.85"},{m:"Liverpool vs Bournemouth",t:"Over 2.5 Goals",o:"1.95"},{m:"PSV vs Vitesse",t:"PSV Win + Over 2.5",o:"2.10"},{m:"Arosa vs Atletico",t:"Atletico Win + Over 1.5",o:"1.55"}]},
+// JACKPOT - 5 GAMES INSIDE - TOTAL 82.00 ODDS - SHOW ON JACKPOT LOGO ONLY
+{match:"💰 JACKPOT - 5 Games Slip",league:"Jackpot • Today",type:"Jackpot",tip:"",odd:"82.00",conf:"88%",result:"",price:"200",games:[{m:"PSG vs Sundowns",t:"PSG Win + Over 2.5",o:"2.40"},{m:"Al-Fayha vs Al-Nassr",t:"Al-Nassr Win + Over 2.5",o:"2.80"},{m:"Liverpool vs Bournemouth",t:"Liverpool Win + Over 2.5",o:"2.60"},{m:"PSV vs Vitesse",t:"PSV Win + Over 3.5",o:"3.10"},{m:"Arosa vs Atletico",t:"Atletico Win + Over 2.5",o:"1.55"}]},
+// BASKETBALL - 5 GAMES INSIDE - TOTAL 24.30 ODDS - SHOW ON BASKETBALL LOGO ONLY
+{match:"🏀 BASKETBALL - 5 Games Slip",league:"Basketball • NBA • Today",type:"Basketball",tip:"",odd:"24.30",conf:"86%",result:"",price:"120",games:[{m:"Heat vs Bulls",t:"Over 225.5 Points",o:"1.90"},{m:"Lakers vs Celtics",t:"Lakers Win",o:"1.85"},{m:"Warriors vs Suns",t:"Over 230.5 Points",o:"1.95"},{m:"Bucks vs Knicks",t:"Bucks Win",o:"1.80"},{m:"Nuggets vs Mavericks",t:"Over 228.5 Points",o:"1.95"}]},
+// CORRECT SCORE - 5 Games? Keep 3 for CS
+{match:"⭐ CORRECT SCORE - 3 Games",league:"Correct Score • Today",type:"Correct Score",tip:"",odd:"45.00",conf:"72%",result:"",price:"200",games:[{m:"PSG vs Sundowns",t:"PSG 3-0",o:"8.50"},{m:"Liverpool vs Bournemouth",t:"Liverpool 2-1",o:"9.00"},{m:"PSV vs Vitesse",t:"PSV 3-0",o:"7.50"}]},
 ],
 tomorrow:[
-{match:"Arsenal vs Man United",league:"Premier League • Tomorrow",type:"Free",tip:"Arsenal Win or Draw",odd:"1.35",conf:"88%",result:"",price:"0"},
-{match:"🔥 VIP - Arsenal vs Man United",league:"VIP • Tomorrow",type:"VIP",tip:"Arsenal Win + Over 1.5",odd:"2.10",conf:"85%",result:"",price:"150"},
+{match:"FREE - Tomorrow",league:"Premier League • Tomorrow",type:"Free",tip:"",odd:"1.35",conf:"88%",result:"",price:"0",games:[{m:"Arsenal vs Man United",t:"Arsenal Win or Draw",o:"1.35"}]},
+{match:"🔥 VIP - Tomorrow - 5 Games",league:"VIP • Tomorrow",type:"VIP",tip:"",odd:"20.50",conf:"85%",result:"",price:"150",games:[{m:"Arsenal vs Man United",t:"Arsenal Win + Over 1.5",o:"2.10"},{m:"Chelsea vs Tottenham",t:"Over 2.5",o:"1.90"},{m:"Real Madrid vs Sevilla",t:"Real Win",o:"1.70"},{m:"Inter vs Juventus",t:"Over 1.5",o:"1.60"},{m:"Bayern vs Dortmund",t:"Over 2.5",o:"1.80"}]},
 ]
 };
 function getUnlocked(){try{return JSON.parse(localStorage.getItem('golden_unlocked')||'[]')}catch(e){return []}}
@@ -168,56 +138,64 @@ function getPending(){try{return JSON.parse(localStorage.getItem('golden_pending
 function savePending(a){localStorage.setItem('golden_pending',JSON.stringify(a));}
 function gameId(day,match,type){return day+'|'+match+'|'+type;}
 let curDay='today',curFilter='VIP',curBuyDay='',curBuyGame=null;
-function openBuyOne(day,idx){let p=PREDICTIONS[day][idx];curBuyDay=day;curBuyGame=p;receiptImage="";receiptValid=false;document.getElementById('receiptPreview').style.display='none';document.getElementById('receiptStatus').innerHTML='';document.getElementById('receiptInfo').innerText='';document.getElementById('receiptFile').value='';document.getElementById('buyerTx').value='';document.getElementById('buyTitle').innerText='Buy This Game - '+p.match;document.getElementById('buyAmount').innerText=(p.price||'150')+' Cedis';document.getElementById('buyGameName').innerText='Game: '+p.match+' • '+p.type+' • Odd '+p.odd;document.getElementById('buyMsg').innerHTML='';document.getElementById('buyModal').style.display='block';}
+function openBuyOne(day,idx){
+  let p=PREDICTIONS[day][idx];curBuyDay=day;curBuyGame=p;receiptImage="";receiptValid=false;
+  document.getElementById('receiptPreview').style.display='none';document.getElementById('receiptStatus').innerHTML='';document.getElementById('receiptFile').value='';document.getElementById('buyerTx').value='';
+  // *** NO ODDS HERE! - HIDE ODDS IN BUY / MOMO MODAL ***
+  document.getElementById('buyTitle').innerText='Buy This Slip - '+p.type;
+  document.getElementById('buyAmount').innerText=(p.price||'150')+' Cedis';
+  document.getElementById('buyGameName').innerText='Slip: '+p.match+' • '+p.type+' • 5 Games Inside - Pay Only';
+  document.getElementById('buyMsg').innerHTML='';document.getElementById('buyModal').style.display='block';
+}
 function submitOrder(){
 let tx=document.getElementById('buyerTx').value.trim();
-// RULE 1: MUST ENTER Tx ID
-if(!tx){document.getElementById('buyMsg').innerHTML='<p style="color:red;font-weight:bold">❌ YOU NO ENTER MTN TRANSACTION ID! VIP / JACKPOT / BASKETBALL GO NOT OPEN! Enter accurate Tx ID.</p>';return;}
-// RULE 2: MUST BE ACCURATE FORMAT - REJECT FAKE
+if(!tx){document.getElementById('buyMsg').innerHTML='<p style="color:red;font-weight:bold">❌ YOU NO ENTER MTN TRANSACTION ID! VIP / JACKPOT / BASKETBALL GO NOT OPEN!</p>';return;}
 let fakeMsg=isFakeTxId(tx);
 if(fakeMsg){document.getElementById('buyMsg').innerHTML='<p style="color:red;font-weight:bold">❌ ILLEGAL / FAKE ID REJECTED! '+fakeMsg+'</p>';return;}
-// RULE 3: MUST UPLOAD SCREENSHOT
-if(!receiptImage||!receiptValid){document.getElementById('buyMsg').innerHTML='<p style="color:red;font-weight:bold">❌ YOU NO UPLOAD ACCURATE SCREENSHOT! VIP / JACKPOT / BASKETBALL GO NOT OPEN! Upload real MoMo receipt screenshot.</p>';return;}
-// RULE 4: Tx ID + Screenshot must match - Save as PENDING, NOT auto-open
-let pend=getPending();
-let gid=gameId(curBuyDay,curBuyGame.match,curBuyGame.type);
+if(!receiptImage||!receiptValid){document.getElementById('buyMsg').innerHTML='<p style="color:red;font-weight:bold">❌ YOU NO UPLOAD ACCURATE SCREENSHOT! VIP / JACKPOT / BASKETBALL GO NOT OPEN!</p>';return;}
+let pend=getPending();let gid=gameId(curBuyDay,curBuyGame.match,curBuyGame.type);
 if(pend.some(x=>x.gid===gid&&x.tx===tx)){document.getElementById('buyMsg').innerHTML='<p style="color:red">This order don already submit. Wait for verification.</p>';return;}
-pend.push({gid:gid,day:curBuyDay,match:curBuyGame.match,type:curBuyGame.type,odd:curBuyGame.odd,tx:tx,img:receiptImage,time:new Date().toLocaleString()});
-savePending(pend);
-// Mark Tx + Img as used so person no fit reuse fake
+pend.push({gid:gid,day:curBuyDay,match:curBuyGame.match,type:curBuyGame.type,odd:curBuyGame.odd,tx:tx,img:receiptImage,time:new Date().toLocaleString()});savePending(pend);
 let used=[];try{used=JSON.parse(localStorage.getItem('golden_used_tx')||'[]')}catch(e){} used.push(tx);localStorage.setItem('golden_used_tx',JSON.stringify(used));
 let usedImg=[];try{usedImg=JSON.parse(localStorage.getItem('golden_used_img')||'[]')}catch(e){} usedImg.push(receiptImage.length+"_"+receiptSize);localStorage.setItem('golden_used_img',JSON.stringify(usedImg));
-document.getElementById('buyMsg').innerHTML='<div class="pending">⏳ SUBMITTED FOR VERIFICATION!<br>Tx ID: '+tx+'<br>Receipt: Uploaded ✅<br>We dey check your Tx ID + Screenshot. If e be accurate, your game go open. If e be fake, e go NOT open!</div>';
+document.getElementById('buyMsg').innerHTML='<div class="pending">⏳ SUBMITTED FOR VERIFICATION!<br>Tx ID: '+tx+'<br>Receipt: Uploaded ✅<br>We dey check your Tx ID + Screenshot. If accurate, your slip go open. If fake, e go NOT open!</div>';
 setTimeout(()=>{closeModal('buyModal');render();},2000);
 }
 function checkOwner(){
 if(document.getElementById('ownerPin').value!==OWNER_PIN){alert('Wrong PIN!');return;}
 let pend=getPending();let html='<h3>Pending Orders: '+pend.length+'</h3>';
 if(!pend.length) html+='<p>No pending orders.</p>';
-pend.forEach((o,i)=>{
-html+=`<div style="border:1px solid #ddd;padding:10px;margin:10px 0;border-radius:10px"><b>${o.match}</b> - ${o.type} - Odd ${o.odd}<br>Tx ID: <b>${o.tx}</b><br>Time: ${o.time}<br><img src="${o.img}" style="width:100%;border-radius:10px;margin:5px 0"><button class="btn" onclick="approveOrder(${i})">✅ APPROVE - Accurate - Open Game</button><button class="btn" style="background:#ef4444;color:white" onclick="rejectOrder(${i})">❌ REJECT - Fake / Illegal</button></div>`;
-});
+pend.forEach((o,i)=>{html+=`<div style="border:1px solid #ddd;padding:10px;margin:10px 0;border-radius:10px"><b>${o.match}</b> - ${o.type}<br>Tx ID: <b>${o.tx}</b><br>Time: ${o.time}<br><img src="${o.img}" style="width:100%;border-radius:10px;margin:5px 0"><button class="btn" onclick="approveOrder(${i})">✅ APPROVE - Accurate - Open Slip</button><button class="btn" style="background:#ef4444;color:white" onclick="rejectOrder(${i})">❌ REJECT - Fake / Illegal</button></div>`;});
 document.getElementById('ownerList').innerHTML=html;
 }
-function approveOrder(i){let pend=getPending();let o=pend[i];let u=getUnlocked();if(!u.includes(o.gid)) u.push(o.gid);saveUnlocked(u);pend.splice(i,1);savePending(pend);alert('Approved! Game don open for that person.');checkOwner();render();}
-function rejectOrder(i){let pend=getPending();pend.splice(i,1);savePending(pend);alert('Rejected! Fake ID / Fake Screenshot - Game go NOT open.');checkOwner();render();}
+function approveOrder(i){let pend=getPending();let o=pend[i];let u=getUnlocked();if(!u.includes(o.gid)) u.push(o.gid);saveUnlocked(u);pend.splice(i,1);savePending(pend);alert('Approved! Slip don open.');checkOwner();render();}
+function rejectOrder(i){let pend=getPending();pend.splice(i,1);savePending(pend);alert('Rejected! Fake - Slip go NOT open.');checkOwner();render();}
 function setDay(d,btn){curDay=d;document.querySelectorAll('.tabs .tab').forEach(b=>b.classList.remove('active'));btn.classList.add('active');render();}
 function setFilter(f,btn){curFilter=f;document.querySelectorAll('.filters .filter').forEach(b=>b.classList.remove('active'));btn.classList.add('active');render();}
 function render(){
 let list=PREDICTIONS[curDay].map((p,idx)=>({...p,_idx:idx})).filter(p=>curFilter==='All'||p.type===curFilter);
-if(!list.length){document.getElementById('list').innerHTML='<p style="color:#9fb3d1;margin:40px 0">No predictions available for the selected filters.</p>';return;}
+if(!list.length){document.getElementById('list').innerHTML='<p style="color:#9fb3d1;margin:40px 0">No predictions available.</p>';return;}
 let html='';
 list.forEach(p=>{
 let cls=p.type==='Free'?'free':p.type==='VIP'?'vipb':p.type==='Jackpot'?'jack':p.type==='Basketball'?'bask':'cs';
 let gid=gameId(curDay,p.match,p.type);
 let isLocked=(p.type!=='Free' && !getUnlocked().includes(gid));
 let isPending=getPending().some(x=>x.gid===gid);
-let tipShow=isLocked?'<span class="locked">'+p.tip+' - Odd '+p.odd+'</span>':'<b>'+p.tip+'</b> - Odd '+p.odd+' <span class="sure">SURE</span>';
+// *** ODDS SHOW ONLY HERE - ON CARD / LOGO - NOT IN BUY MODAL ***
+let oddShow='<div class="oddBadge">🔥 TOTAL ODDS: '+p.odd+'</div>';
+let gamesHtml='';
+if(p.games){
+  gamesHtml=p.games.map(g=>{
+    // If locked, blur the tip but still show match name
+    let tipTxt=isLocked?'<span class="locked">'+g.t+' - Odd '+g.o+'</span>':'<b>'+g.t+'</b> - Odd '+g.o+' <span class="sure">SURE</span>';
+    return `<div class="innerGame"><b>${g.m}</b><br>${tipTxt}</div>`;
+  }).join('');
+}
 let statusTxt='';
-if(isLocked && isPending) statusTxt='<div class="pending">⏳ WAITING FOR VERIFICATION - Tx ID + Screenshot dey check. If accurate, e go open.</div>';
-else if(isLocked) statusTxt='<p style="font-size:13px">🔒 Buy THIS game ONLY - '+(p.price||'150')+' Cedis<br>⚠️ Must enter ACCURATE Tx ID + ACCURATE Screenshot, if not e go NOT open!</p><button class="btn" onclick="openBuyOne(\''+curDay+'\','+p._idx+')">👉 Buy THIS Game - '+(p.price||'150')+' Cedis</button>';
+if(isLocked && isPending) statusTxt='<div class="pending">⏳ WAITING FOR VERIFICATION - Tx ID + Screenshot dey check.</div>';
+else if(isLocked) statusTxt='<p style="font-size:13px">🔒 Buy THIS Slip ONLY - '+(p.price||'150')+' Cedis<br>⚠️ Must enter ACCURATE Tx ID + ACCURATE Screenshot, if not e go NOT open!</p><button class="btn" onclick="openBuyOne(\''+curDay+'\','+p._idx+')">👉 Buy THIS Slip - '+(p.price||'150')+' Cedis</button>';
 else if(p.type!=='Free') statusTxt='<p style="color:green;font-weight:bold">✅ Verified & Unlocked - You paid accurate!</p>';
-html+=`<div class="card"><div class="top"><b>${p.match}</b><span class="badge ${cls}">${p.type}</span></div><p style="color:#666;font-size:13px">${p.league} • Confidence ${p.conf}</p><p style="margin:10px 0">${tipShow}</p>${p.result?'<p style="color:green;font-weight:bold">'+p.result+'</p>':''}${statusTxt}</div>`;
+html+=`<div class="card"><div class="top"><b>${p.match}</b><span class="badge ${cls}">${p.type}</span></div><p style="color:#666;font-size:13px">${p.league} • Confidence ${p.conf} • 5 Games Inside</p>${oddShow}${gamesHtml}${p.result?'<p style="color:green;font-weight:bold">'+p.result+'</p>':''}${statusTxt}</div>`;
 });
 document.getElementById('list').innerHTML=html;
 }
